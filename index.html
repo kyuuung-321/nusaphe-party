@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NuSAPHE 송년회 초대장</title>
+<meta name="claude:search" content="연구실 송년회 초대장 웹 페이지. 빨간 밀랍 봉인이 붙은 봉투를 누르면 덮개가 열리고 편지가 올라오며 금색 색종이가 터진 뒤 초대장이 펼쳐진다. 남색 밤하늘에 눈이 내리고, 일정·장소·마니또 선물 안내가 들어 있다. 연말 파티 초대장, e-초대장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#14233c;--gold:#e3c27f;--gold2:#c9a961;--paper:#fbf7ee;--ink:#2b2823;--red:#c8372c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 25%,#26406a 0%,#14233c 55%,#0b1526 100%) fixed;color:#f4efe4;font:16px/1.6 'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+main{min-height:100svh;display:grid;place-items:center;padding:40px 16px}
+
+/* 봉투 */
+#stage{display:grid;justify-items:center;gap:30px;transition:opacity .5s,transform .5s}
+#stage.gone{opacity:0;transform:scale(.9) translateY(40px);pointer-events:none}
+.to,.hint{transition:opacity .4s}
+#stage.opening .to,#stage.opening .hint{opacity:0;animation:none}
+.to{font:40px/1 'Nanum Pen Script',cursive;color:var(--gold);text-align:center}
+.env{position:relative;width:min(84vw,420px);aspect-ratio:1.5;border:0;padding:0;background:none;cursor:pointer;perspective:1200px;animation:float 3.2s ease-in-out infinite}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:10px}
+.env.open{animation:none}
+.back{position:absolute;inset:0;border-radius:10px;background:#a9844e;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.letter{position:absolute;inset:7% 7% 7% 7%;z-index:2;border-radius:6px;background:var(--paper);color:var(--navy);display:grid;place-content:center;text-align:center;gap:4px;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.letter b{font:700 clamp(22px,6vw,30px)/1.2 'Gowun Batang',serif}
+.letter span{font-size:14px;color:#8a7348}
+.front{position:absolute;inset:0;z-index:3;border-radius:10px;background:#d9b677;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.front::before{content:"";position:absolute;inset:0;background:#cfa964;clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.front i{position:absolute;right:7%;bottom:9%;font:normal 26px/1 'Nanum Pen Script',cursive;color:#5a4120}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(#e2c286,#c89f5e);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:58%;z-index:5;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0574a,#9a1f19 72%);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 5px rgba(255,255,255,.08);font:700 30px/1 'Gowun Batang',serif;color:#f6dcb0;transition:transform .45s,opacity .45s}
+.env:hover:not(.open) .seal{transform:scale(1.08) rotate(-6deg)}
+.env.open .seal{transform:scale(1.6) rotate(25deg);opacity:0}
+.env.open .flap{transform:rotateX(180deg)}
+.env.lift .flap{z-index:1}
+.env.lift .letter{transform:translateY(-62%)}
+.hint{font-size:15px;color:#c8d2e2;animation:blink 1.8s ease-in-out infinite}
+
+/* 초대장 */
+#card{width:min(100%,560px);background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#card.show{animation:pop .8s cubic-bezier(.2,.9,.3,1.15) both}
+.head{position:relative;background:var(--navy);text-align:center;padding:48px 24px 40px;overflow:hidden}
+.head small{font:15px/1 'Gowun Batang',serif;color:var(--gold2);letter-spacing:.2em}
+h1{margin:14px 0 0;font:700 clamp(34px,9vw,46px)/1.15 'Gowun Batang',serif;background:linear-gradient(100deg,#fff 35%,#f3d99c 50%,#fff 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.line{width:60px;height:2px;margin:20px auto;background:var(--gold2)}
+.date{font-size:18px;color:#e6ebf3}
+.date b{color:#fff}
+.star{position:absolute;width:6px;height:6px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.4s ease-in-out infinite}
+.body{padding:36px clamp(20px,7vw,44px) 40px}
+.hello{margin:0;font-size:16px;line-height:1.9}
+.prog{margin:30px 0 0}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:20px 0;border-top:1px solid #e6dfd1}
+.row:last-child{border-bottom:1px solid #e6dfd1}
+.row em{display:block;font-style:normal;font-size:13px;color:#a8874a;font-weight:bold}
+.row strong{display:block;font:34px/1.1 'Gowun Batang',serif;color:var(--navy)}
+.row small{color:#8a8378;font-size:13px}
+.row h3{margin:22px 0 0;font-size:19px;color:var(--navy)}
+.row h3 span{font-size:14px;font-weight:normal;color:#8a8378}
+.row p{margin:4px 0 0;font-size:15px;color:#5b564e}
+.map{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:0 18px;border:1px solid var(--navy);border-radius:22px;color:var(--navy);text-decoration:none;font-size:14px;transition:background .2s,color .2s}
+.map:hover,.map:focus-visible{background:var(--navy);color:#fff}
+.manito{position:relative;margin-top:32px;padding:28px 22px;border:2px dashed var(--gold2);border-radius:14px;text-align:center;background:#fffaf0}
+.gift{border:0;background:none;padding:6px;cursor:pointer;border-radius:12px}
+.gift:focus-visible{outline:3px solid var(--gold2)}
+.gift svg{display:block;width:76px;height:76px;transform-origin:50% 90%;animation:wiggle 3s ease-in-out infinite}
+.manito h2{margin:8px 0 0;font:700 24px/1.3 'Gowun Batang',serif;color:var(--navy)}
+.manito p{margin:12px 0 0;font-size:16px;line-height:1.9}
+.price{display:inline-block;padding:1px 10px;border-radius:6px;font-weight:bold;color:var(--navy);background:linear-gradient(100deg,#f3e2b8 30%,#fff6df 50%,#f3e2b8 70%) 0 0/250% 100%;animation:shine 3s linear infinite}
+.tap{margin-top:10px!important;font-size:13px!important;color:#a8a090}
+.foot{background:var(--navy);text-align:center;padding:26px 20px}
+.foot p{margin:0;color:var(--gold2);font-size:15px}
+.again{margin-top:14px;min-height:44px;padding:0 20px;border:1px solid #4a5d7e;border-radius:22px;background:none;color:#c8d2e2;font:inherit;font-size:14px;cursor:pointer}
+.again:hover,.again:focus-visible{border-color:var(--gold2);color:#fff}
+#card.show .rise{animation:rise .7s ease-out both;animation-delay:calc(var(--i)*.13s + .35s)}
+
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(40px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5) rotate(45deg)}}
+@keyframes wiggle{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(-10deg)}80%{transform:rotate(9deg)}84%{transform:rotate(-6deg)}88%{transform:rotate(4deg)}92%{transform:rotate(0) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div id="stage">
+    <div class="to">NuSAPHE 여러분께</div>
+    <button class="env" id="env" type="button" aria-label="초대장 봉투 열기">
+      <span class="back"></span>
+      <span class="letter"><span>2026 송년회 초대장</span><b>NuSAPHE 송년회</b><span>12월 30일 수요일</span></span>
+      <span class="front"><i>From. NuSAPHE</i></span>
+      <span class="flap"></span>
+      <span class="seal">N</span>
+    </button>
+    <div class="hint">봉투를 눌러 열어 보세요</div>
+  </div>
+
+  <article id="card" hidden>
+    <header class="head">
+      <span class="star" style="left:12%;top:22%"></span>
+      <span class="star" style="left:84%;top:16%;animation-delay:.8s"></span>
+      <span class="star" style="left:74%;top:70%;width:8px;height:8px;animation-delay:1.4s"></span>
+      <span class="star" style="left:20%;top:76%;width:4px;height:4px;animation-delay:.4s"></span>
+      <span class="star" style="left:46%;top:10%;width:4px;height:4px;animation-delay:1.9s"></span>
+      <small class="rise" style="--i:0">2026 YEAR-END PARTY</small>
+      <h1 class="rise" style="--i:1">NuSAPHE 송년회</h1>
+      <div class="line rise" style="--i:2"></div>
+      <div class="date rise" style="--i:2">2026년 <b>12월 30일 수요일</b></div>
+    </header>
+
+    <div class="body">
+      <p class="hello rise" style="--i:3">
+        NuSAPHE 연구실 여러분, 올 한 해 정말 수고 많으셨습니다.<br>
+        한 해를 함께 돌아보고 저녁도 같이 하려고 송년회를 엽니다.<br>
+        바쁘시더라도 꼭 오셔서 자리를 함께해 주세요.
+      </p>
+
+      <div class="prog">
+        <div class="row rise" style="--i:4">
+          <div><em>1부</em><strong>2:00</strong><small>오후</small></div>
+          <div><h3>UNIST 112동 501호</h3></div>
+        </div>
+        <div class="row rise" style="--i:5">
+          <div><em>2부</em><strong>6:00</strong><small>오후</small></div>
+          <div>
+            <h3>북경 <span>· 중식</span></h3>
+            <p>울산 남구 화합로 116</p>
+            <a class="map" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%ED%99%94%ED%95%A9%EB%A1%9C%20116" target="_blank" rel="noopener">지도 보기 &rsaquo;</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="manito rise" style="--i:6">
+        <button class="gift" id="gift" type="button" aria-label="선물 상자 누르기">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="11" y="28" width="42" height="28" rx="3" fill="#c8372c"/>
+            <rect x="7" y="20" width="50" height="11" rx="3" fill="#dd4c3f"/>
+            <rect x="28.5" y="20" width="7" height="36" fill="#e3c27f"/>
+            <path d="M32 20C25 8 13 9 17 16c2.5 4 10 4 15 4c5 0 12.5 0 15-4c4-7-8-8-15 4z" fill="none" stroke="#e3c27f" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2>마니또 이벤트</h2>
+        <p>
+          송년회에서 마니또 이벤트를 합니다.<br>
+          <span class="price">2만 원 이내</span>로 마니또를 위한<br>
+          소중한 선물을 하나씩 준비해 주세요.
+        </p>
+        <p class="tap">선물 상자를 눌러 보세요</p>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>NuSAPHE 연구실 드림</p>
+      <button class="again" id="again" type="button">봉투 다시 열기</button>
+    </footer>
+  </article>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = $('fx'), cx = cv.getContext('2d');
+  let W = 0, H = 0;
+  function size() {
+    const d = devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size();
+  addEventListener('resize', size);
+
+  const snow = Array.from({ length: rm ? 0 : 80 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 2.2 + .6, s: Math.random() * .6 + .3, d: Math.random() * 6.3
+  }));
+  const cols = ['#e3c27f', '#f6e3b4', '#ffffff', '#d94a3d', '#9fb6d9'];
+  let bits = [];
+
+  function burst(x, y, n) {
+    if (rm) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.3, v = Math.random() * 9 + 3;
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6,
+        w: Math.random() * 6 + 4, h: Math.random() * 4 + 2,
+        r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+        c: cols[i % cols.length], life: 0 });
+    }
+  }
+
+  function tick() {
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(255,255,255,.7)';
+    for (const f of snow) {
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .4;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
+    }
+    bits = bits.filter(b => b.life < 200 && b.y < H + 20);
+    for (const b of bits) {
+      b.vy += .25; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life++;
+      cx.save();
+      cx.translate(b.x, b.y); cx.rotate(b.r);
+      cx.globalAlpha = Math.max(0, 1 - b.life / 200);
+      cx.fillStyle = b.c;
+      cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      cx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!rm) tick();
+
+  const env = $('env'), stage = $('stage'), card = $('card');
+  const state = { open: false };
+  const timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+
+  function reveal() {
+    stage.hidden = true;
+    card.hidden = false;
+    card.classList.remove('show');
+    void card.offsetWidth;
+    card.classList.add('show');
+    scrollTo(0, 0);
+  }
+
+  function open() {
+    if (state.open) return;
+    state.open = true;
+    if (rm) { reveal(); return; }
+    env.classList.add('open');
+    stage.classList.add('opening');
+    later(() => env.classList.add('lift'), 650);
+    later(() => {
+      const r = env.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height * .2, 170);
+      stage.classList.add('gone');
+    }, 1550);
+    later(reveal, 2000);
+  }
+
+  function reset() {
+    timers.splice(0).forEach(clearTimeout);
+    state.open = false;
+    card.classList.remove('show');
+    card.hidden = true;
+    env.classList.remove('open', 'lift');
+    stage.classList.remove('gone', 'opening');
+    stage.hidden = false;
+    scrollTo(0, 0);
+    env.focus();
+  }
+
+  env.addEventListener('click', open);
+  $('again').addEventListener('click', reset);
+  $('gift').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 70);
+  });
+
+  const hot = window.claude?.hot;
+  hot?.snapshot(() => state);
+  const start = d => { if (d?.open) { state.open = true; reveal(); } };
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
